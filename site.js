@@ -61,3 +61,16 @@ el('dx').onclick=()=>el('dlg').close();
 el('dlg').onclick=e=>{if(e.target===el('dlg'))el('dlg').close()};
 el('dlg').onclose=()=>{if(!el('dlg').open)el('df').innerHTML=''};
 el('copy').onclick=async()=>{const b=el('copy');try{await navigator.clipboard.writeText('francis.mapa.creative@gmail.com');b.textContent='Copied'}catch{b.textContent='Select it to copy'}setTimeout(()=>b.textContent='Copy email',2000)};
+
+/* PHONE OPENING: paints the opening video, tiny and blurred, behind itself. Only runs on upright phones while the top of the page is in view */
+{
+ const v=el('open'),phone=matchMedia('(max-width:760px) and (orientation:portrait)');
+ const c=document.createElement('canvas');c.className='glow';c.width=16;c.height=28;c.setAttribute('aria-hidden','true');
+ v.after(c);
+ const g=c.getContext('2d');let seen=true;
+ const paint=()=>{if(phone.matches&&v.readyState>1)g.drawImage(v,0,0,16,28)};
+ new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(c.parentNode);
+ setInterval(()=>{if(seen&&!v.paused&&!document.hidden)paint()},100);
+ ['loadeddata','seeked','pause'].forEach(n=>v.addEventListener(n,paint));
+ phone.addEventListener('change',paint);paint();
+}
