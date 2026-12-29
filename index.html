@@ -202,6 +202,9 @@ dialog iframe,dialog video{display:block;width:100%;height:auto;aspect-ratio:16/
  .hero>.glow{display:block;position:absolute;z-index:-1;inset:-12%;width:124%;height:124%;filter:blur(38px) saturate(1.35);opacity:.75}
  .hero::after{z-index:-1;background:linear-gradient(#0c0c0b8c,#0c0c0b26 30%,#0c0c0b59 58%,#0c0c0b)}
 }
+/* PHONE SIDEWAYS: leaves room for the Part 1 / Part 2 buttons */
+@media(max-height:500px){dialog:has(.parts){width:min(95vw,calc((100vh - 104px)*16/9))}}
+
 /* FLASHY START: delete from here to FLASHY END (here and in the script) to undo. Each numbered line can also go on its own */
 @media(prefers-reduced-motion:no-preference){
 .fl{--t:calc(var(--n,0)*var(--st,130ms));--e:cubic-bezier(.2,.75,.2,1)}

@@ -15,15 +15,15 @@ const projects={
  'mics':{title:'Mics and mixers',kind:'Product',text:'Product showcase for National Star.',file:'video/mics.mp4',loop:'mics-loop'},
  'power-amp':{title:'Power amplifiers',kind:'Product',tall:1,text:'Vertical showcase for National Star.',file:'video/power-amp.mp4',loop:'power-amp-loop'},
  'pickleball':{title:'Pickleball Highlights',kind:'Event film',tall:1,text:'Fast cuts, glowing effects and a crowd at The Pickle Ground.',file:'video/pickleball.mp4',loop:'pickleball-loop'},
- 'party':{title:'Party speakers',kind:'Product',tall:1,text:'Vertical showcase for National Star.',drive:'1oXWe2K4a2hIXmV7aOjiHx7qsdtRB61s0',loop:'party-loop'},
- 'speakers':{title:'Speaker sets',kind:'Product',tall:1,text:'Vertical showcase for National Star.',drive:'1au4UqCOV-KynvQH3TDZh_7-HoiHRl4hE',loop:'speakers-loop'},
+ 'party':{title:'Party speakers',kind:'Product',tall:1,text:'Vertical showcase for National Star.',drive:'1oXWe2K4a2hIXmV7aOjiHx7qsdtRB61s0',phone:['video/party.mp4'],loop:'party-loop'},
+ 'speakers':{title:'Speaker sets',kind:'Product',tall:1,text:'Vertical showcase for National Star.',drive:'1au4UqCOV-KynvQH3TDZh_7-HoiHRl4hE',phone:['video/speakers.mp4'],loop:'speakers-loop'},
  'bike-sell':{title:'Bike vlog: the sale',kind:'Vlog',tall:1,text:'A five-minute captioned story of selling a road bike.',file:'video/bike-flip.mp4',loop:'bike-sell-loop'},
  'bike-buy':{title:'Bike vlog: the buy',kind:'Vlog',tall:1,text:'Meeting the seller, closing the deal and the road home.',file:'video/bike-buy.mp4',loop:'bike-buy-loop'},
  'reel-tent':{title:'Sponsored reel: tent',kind:'Reel',tall:1,text:'Temu sponsorship with an on-screen budget.',file:'video/reel-tent.mp4',loop:'reel-tent-loop'},
  'reel-sofa':{title:'Sponsored reel: sofa, tent and tablet',kind:'Reel',tall:1,text:'A longer Temu unboxing with captions throughout.',file:'video/reel-sofa.mp4',loop:'reel-sofa-loop'},
  'boxing':{title:'Boxing story',kind:'Sports',text:'Researched, sourced and synced to narration.',file:'video/boxing.mp4',loop:'boxing-loop'},
  'basketball':{title:'Basketball story',kind:'Sports',text:'Key plays cut to the voice-over, with effects and cleaned-up audio.',file:'video/basketball.mp4',loop:'basketball-loop'},
- 'podcast-long':{title:'Podcast episode',kind:'Podcast',text:'Raw footage shaped into a full episode, with zooms to keep it moving.',drive:'1b1EfqUxc7drH9hayCB-f7cCYybswMWBy',loop:'podcast-long-loop'},
+ 'podcast-long':{title:'Podcast episode',kind:'Podcast',text:'Raw footage shaped into a full episode, with zooms to keep it moving.',drive:'1b1EfqUxc7drH9hayCB-f7cCYybswMWBy',phone:['video/podcast-long-1.mp4','video/podcast-long-2.mp4'],loop:'podcast-long-loop'},
  'podcast-short':{title:'Podcast short',kind:'Podcast',tall:1,text:'One key moment, with a hook and subtitles.',file:'video/podcast-short.mp4',loop:'podcast-short-loop'}
 };
 const el=i=>document.getElementById(i);
@@ -38,7 +38,9 @@ document.body.insertAdjacentHTML('beforeend','<dialog id="dlg" aria-labelledby="
 document.addEventListener('click',e=>{
  const a=e.target.closest('[data-play]');
  if(!a||e.ctrlKey||e.metaKey)return;
- const id=a.dataset.play,p=projects[id];
+ const id=a.dataset.play;let p=projects[id];
+ /* Phones play these from the site itself, because Google's player doesn't fit a phone */
+ if(p.phone&&matchMedia('(max-width:760px),(max-height:500px)').matches)p={...p,file:p.phone[0],then:p.phone[1]&&p.phone.slice(1),drive:''};
  if(p.link||!p.file&&window.self!==window.top)return;
  e.preventDefault();
  el('dt').textContent=p.title;el('dlg').className=p.tall?'tall':'';
