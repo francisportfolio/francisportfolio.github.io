@@ -379,15 +379,16 @@ if(!calm){
 el('still').onclick=()=>{moving=!moving;label();vids.forEach(run)};
 /* VIDEO LINKS: opening the site with #name (the names are the keys in site.js) scrolls smoothly to that video and points it out. Any touch, key or scroll stops the ride */
 if(Object.hasOwn(projects,linked)){
- const a=document.querySelector(`:is(.v,.card,.wide)[data-play="${linked}"]`);let halt=false,begun=false;
+ const a=document.querySelector(`:is(.v,.card,.wide)[data-play="${linked}"]`);let halt=false,begun=false,landed=false;
  const spot=()=>{const r=a.getBoundingClientRect();return Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,r.top+scrollY-Math.max(0,(innerHeight-r.height)/2)))};
- const arrive=()=>{(a.matches('.v')?a.querySelector('span'):a).insertAdjacentHTML('beforeend','<i class="ring"></i>'+(a.matches('.wide')?'':`<i class="btn cue">${playIcon}Watch</i>`))};
+ const arrive=()=>{landed=true;(a.matches('.v')?a.querySelector('span'):a).insertAdjacentHTML('beforeend','<i class="ring"></i>'+(a.matches('.wide')?'':`<i class="btn cue">${playIcon}Watch</i>`))};
  const ride=()=>{if(begun||halt)return;begun=gliding=true;
   if(calm){scrollTo({top:spot(),behavior:'instant'});return arrive()}
-  const from=scrollY,ms=Math.min(3600,1800+Math.abs(spot()-from)*.25);let t0;
-  const step=t=>{t0??=t;if(halt)return arrive();const k=Math.min(1,(t-t0)/ms),s=k<.5?4*k**3:1-(2-2*k)**3/2;scrollTo({top:from+(spot()-from)*s,behavior:'instant'});k<1?requestAnimationFrame(step):arrive()};requestAnimationFrame(step)};
+  const from=scrollY,ms=Math.min(1500,800+Math.abs(spot()-from)*.12);let t0;
+  const step=t=>{t0??=t;if(halt)return arrive();const k=Math.min(1,(t-t0)/ms),p=1-(1-k)**1.6,s=p*p*(3-2*p);scrollTo({top:from+(spot()-from)*s,behavior:'instant'});k<1?requestAnimationFrame(step):arrive()};requestAnimationFrame(step)};
  ['wheel','touchstart','keydown','pointerdown'].forEach(n=>addEventListener(n,()=>halt=true,{once:true,passive:true}));
- addEventListener('load',()=>setTimeout(ride,900));setTimeout(ride,3500);
+ /* Starts without waiting for the videos to load. If something still shifts while loading, it settles back on the video */
+ setTimeout(ride,150);addEventListener('load',()=>{if(landed&&!halt)scrollTo({top:spot(),behavior:'instant'})});
 }
 /* LAPTOP START */
 {
