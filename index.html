@@ -209,16 +209,16 @@ dialog iframe,dialog video{display:block;width:100%;height:auto;aspect-ratio:16/
 @property --turn{syntax:"<angle>";inherits:false;initial-value:0deg}
 .dim{position:fixed;inset:0;z-index:40;background:#000000d1;pointer-events:none;opacity:0;transition:opacity .45s}.dim.up{opacity:1}
 .here{position:relative;z-index:41}
-.lit{box-shadow:0 0 0 2px #ffc864,0 0 34px 6px #ffb43ca6,0 0 110px 24px #ff9a2e66;animation:glow 1.3s ease-in-out 5,pop .7s cubic-bezier(.2,1.5,.4,1)}
+.vlit{box-shadow:0 0 0 2px #ffc864,0 0 34px 6px #ffb43ca6,0 0 110px 24px #ff9a2e66;animation:glow 1.3s ease-in-out 5,pop .7s cubic-bezier(.2,1.5,.4,1)}
 @keyframes glow{50%{box-shadow:0 0 0 3px #ffe9b8,0 0 64px 18px #ffc04ff2,0 0 190px 60px #ff9a2ea6}}
 @keyframes pop{0%{transform:scale(.95)}60%{transform:scale(1.03)}to{transform:none}}
-.ring{position:absolute;inset:0;z-index:2;pointer-events:none;padding:5px;background:conic-gradient(from var(--turn),#ffb43c00 0 50%,#ffb43c 68%,#fff 78%,#ffb43c 84%,#ffb43c00 96%);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:turn 1.8s linear infinite}
-@keyframes turn{to{--turn:360deg}}
+.ring{position:absolute;inset:0;z-index:2;pointer-events:none;padding:5px;background:conic-gradient(from var(--turn),#ffb43c00 0 50%,#ffb43c 68%,#fff 78%,#ffb43c 84%,#ffb43c00 96%);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:vturn 1.8s linear infinite}
+@keyframes vturn{to{--turn:360deg}}
 .flash{position:absolute;inset:0;z-index:2;pointer-events:none;background:#fff4d9;opacity:0;animation:flash .9s ease-out}
 @keyframes flash{0%{opacity:.95}to{opacity:0}}
 .cue{position:absolute;z-index:3;top:50%;left:50%;transform:translate(-50%,-50%);font-style:normal;pointer-events:none;background:#ffc864;border-color:#ffc864;color:#0c0c0b;animation:beat 1.3s ease-in-out 5}
 @keyframes beat{50%{transform:translate(-50%,-50%) scale(1.14);box-shadow:0 0 34px 8px #ffc864b3}}
-.stop :is(.lit,.ring,.flash,.cue){animation:none}
+.stop :is(.vlit,.ring,.flash,.cue){animation:none}
 /* FLASHY START: delete from here to FLASHY END (here and in the script) to undo. Each numbered line can also go on its own */
 @media(prefers-reduced-motion:no-preference){
 .fl{--t:calc(var(--n,0)*var(--st,130ms));--e:cubic-bezier(.2,.75,.2,1)}
@@ -392,7 +392,7 @@ if(Object.hasOwn(projects,linked)){
  const a=document.querySelector(`:is(.v,.card,.wide)[data-play="${linked}"]`);let halt=false,begun=false,landed=false;
  const spot=()=>{const r=a.getBoundingClientRect();return Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,r.top+scrollY-Math.max(0,(innerHeight-r.height)/2)))};
  const arrive=()=>{landed=true;const box=a.matches('.v')?a.querySelector('span'):a,dim=document.createElement('div');
-  dim.className='dim';document.body.append(dim);a.classList.add('here');box.classList.add('lit');
+  dim.className='dim';document.body.append(dim);a.classList.add('here');box.classList.add('vlit');
   box.insertAdjacentHTML('beforeend','<i class="flash"></i><i class="ring"></i>'+(a.matches('.wide')?'':`<i class="btn cue">${playIcon}Watch</i>`));
   requestAnimationFrame(()=>dim.classList.add('up'));
   /* The room lights come back after a few seconds, or as soon as the visitor does anything */
