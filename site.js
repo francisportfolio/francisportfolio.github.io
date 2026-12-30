@@ -8,7 +8,7 @@ const projects={
  'rick-levels':{title:'7 Levels of Smartness in Rick and Morty',kind:'YouTube',views:'1.1 million views',text:'TheMortification',yt:'BoW6FVoOpXM',loop:'rick-levels-loop'},
  'leonard-penny':{title:'The Entire Story of Leonard and Penny',kind:'YouTube',views:'64,000 views',text:'Sitcom Science',yt:'k3vWkLS7djc',loop:'leonard-penny-loop'},
  'ss-mayweather':{title:'Can They Really Force Floyd Mayweather Into Bankruptcy?',kind:'Documentary',text:'Simple Scandals',yt:'weGQpr7hd44',loop:'ss-mayweather-loop'},
- 'ss-burger':{title:'MrBeast Went to Court to Kill His Own Burger',kind:'Documentary',text:'Simple Scandals',link:'https://www.youtube.com/@SimpleScandals',loop:'ss-burger-loop'},
+ 'ss-burger':{title:'MrBeast Went to Court to Kill His Own Burger',kind:'Documentary',text:'Simple Scandals',yt:'jFJDX9LdALI',loop:'ss-burger-loop'},
  'campus':{title:'Campus film',kind:'Event film',text:'A graduate walking her campus, cut from ground and drone footage with a retro camcorder chapter.',file:'video/campus-1.mp4',then:['video/campus-2.mp4','video/campus-3.mp4'],loop:'campus-loop'},
  'kairos':{title:'Kairos café grand opening',kind:'Event film',text:'One minute of food, coffee, live music and the opening night crowd.',file:'video/kairos.mp4',loop:'kairos-loop'},
  'musik':{title:'National Star at Musik Manila',kind:'Product',text:'Booth highlights from the audio expo.',file:'video/musik.mp4',loop:'musik-loop'},
